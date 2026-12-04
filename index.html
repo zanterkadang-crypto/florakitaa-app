@@ -1,348 +1,534 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="ocean">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0284c7" />
-  <title>FloraKita — Kenangan &amp; Cinta Kita</title>
+  <title>FloraKita — Taman Kenangan Berdua</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="app-shell">
-    <!-- HEADER NUANSA LAUT -->
-    <header class="app-header">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M2 15c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5 0" stroke-linecap="round"/>
-              <path d="M2 19c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5 0" stroke-linecap="round"/>
-              <path d="M12 10.5C9.5 8 7 6.2 7 4.2A2.7 2.7 0 0 1 9.7 1.5c1.1 0 2 .6 2.3 1.5.3-.9 1.2-1.5 2.3-1.5A2.7 2.7 0 0 1 17 4.2c0 2-2.5 3.8-5 6.3z" fill="currentColor" stroke="none"/>
-            </svg>
-          </div>
-          <div>
-            <h1>FloraKita</h1>
-            <span id="offline-badge" class="offline-badge">● Tersimpan Offline ✓</span>
-          </div>
-        </div>
+<body id="main-body" class="flex justify-center">
 
-        <button id="btn-theme-toggle" class="theme-btn" type="button" title="Ganti Tema">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+  <div id="app-shell" class="w-full max-w-md h-screen h-[100dvh] relative flex flex-col overflow-hidden bg-black/5">
+
+    <!-- 1. HALAMAN LOGIN PIN (0424) -->
+    <section id="login-screen" class="fixed inset-0 z-50 max-w-md mx-auto flex flex-col items-center justify-between py-10 px-6 bg-gradient-to-b from-rose-50 via-pink-50 to-emerald-50 overflow-y-auto">
+      <div class="flex flex-col items-center text-center mt-2">
+        <div class="relative w-28 h-28 flex items-center justify-center animate-sway">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+            <circle cx="60" cy="28" r="20" fill="#f9a8d4" />
+            <circle cx="90" cy="48" r="20" fill="#f472b6" />
+            <circle cx="80" cy="84" r="20" fill="#ec4899" />
+            <circle cx="40" cy="84" r="20" fill="#f472b6" />
+            <circle cx="30" cy="48" r="20" fill="#f9a8d4" />
+            <circle cx="60" cy="58" r="16" fill="#fef08a" />
+            <path d="M54 56 Q60 64 66 56" stroke="#db2777" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           </svg>
-          <span id="theme-label">Laut</span>
-        </button>
+        </div>
+        <h1 class="font-serif-romantic text-3xl font-bold text-pink-600 mt-2">FloraKita</h1>
+        <p id="login-couple-subtitle" class="text-sm text-pink-500 font-medium mt-1">Taman Rahasia Kenangan Kita</p>
       </div>
 
-      <!-- Dekorasi Ombak SVG Offline -->
-      <svg class="header-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,45 C320,95 480,0 720,45 C960,90 1180,10 1440,50 L1440,90 L0,90 Z"></path>
+      <div class="flex flex-col items-center my-4">
+        <p class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-3">Masukkan Kode Rahasia Kita</p>
+        <div id="pin-dots" class="flex gap-4">
+          <div class="pin-dot w-4 h-4 rounded-full border-2 border-pink-400 bg-white transition-all"></div>
+          <div class="pin-dot w-4 h-4 rounded-full border-2 border-pink-400 bg-white transition-all"></div>
+          <div class="pin-dot w-4 h-4 rounded-full border-2 border-pink-400 bg-white transition-all"></div>
+          <div class="pin-dot w-4 h-4 rounded-full border-2 border-pink-400 bg-white transition-all"></div>
+        </div>
+        <p id="pin-error-msg" class="text-xs text-rose-500 font-semibold h-4 mt-2"></p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 w-full max-w-[270px] mb-4">
+        <button onclick="pressPin('1')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">1</button>
+        <button onclick="pressPin('2')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">2</button>
+        <button onclick="pressPin('3')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">3</button>
+        <button onclick="pressPin('4')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">4</button>
+        <button onclick="pressPin('5')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">5</button>
+        <button onclick="pressPin('6')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">6</button>
+        <button onclick="pressPin('7')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">7</button>
+        <button onclick="pressPin('8')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">8</button>
+        <button onclick="pressPin('9')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">9</button>
+        <button onclick="clearPin()" class="h-16 rounded-full text-xs font-bold text-rose-400 active:scale-90 transition">Hapus</button>
+        <button onclick="pressPin('0')" class="glass-card h-16 rounded-full text-xl font-bold text-pink-600 active:scale-90 transition">0</button>
+        <button onclick="backspacePin()" class="h-16 rounded-full text-lg font-bold text-pink-500 active:scale-90 transition">⌫</button>
+      </div>
+    </section>
+
+    <!-- HEADER ATAS APLIKASI -->
+    <header class="sticky top-0 z-30 shrink-0 px-4 py-3 flex items-center justify-between glass-card rounded-b-3xl relative overflow-hidden">
+      <div class="flex items-center gap-2 z-10">
+        <button id="btn-back-home" onclick="goHome()" class="hidden px-3 py-1.5 rounded-full theme-bg-soft theme-text-primary text-xs font-bold flex items-center gap-1 active:scale-95 transition">← Beranda</button>
+        <div id="home-brand" class="flex items-center gap-2">
+          <div id="brand-logo-box" class="w-9 h-9 rounded-2xl theme-bg-primary flex items-center justify-center text-white shadow-sm">🌸</div>
+          <div>
+            <h2 class="font-serif-romantic font-bold text-base theme-text-primary leading-tight">FloraKita</h2>
+            <span id="sync-status-badge" class="text-[10px] font-semibold text-emerald-600 flex items-center gap-1">● Tersimpan Offline ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 z-10">
+        <button onclick="openApp('settings')" class="w-9 h-9 rounded-full theme-bg-soft theme-text-primary flex items-center justify-center text-sm font-bold shadow-sm active:scale-90 transition" title="Pengaturan">⚙️</button>
+        <button id="header-music-btn" onclick="toggleMusic()" class="w-9 h-9 rounded-full theme-bg-soft theme-text-primary flex items-center justify-center text-sm font-bold shadow-sm active:scale-90 transition" title="Putar/Jeda Musik">🎵</button>
+        <button onclick="lockApp()" class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-sm shadow-sm active:scale-90 transition" title="Kunci Aplikasi">🔒</button>
+      </div>
+
+      <!-- Dekorasi Ombak Halus Saat Tema Nuansa Laut Aktif -->
+      <svg id="ocean-header-wave" class="hidden absolute bottom-0 left-0 w-full h-3 opacity-35 pointer-events-none" viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path fill="#0284c7" d="M0,30 C320,65 480,0 720,30 C960,60 1180,5 1440,35 L1440,60 L0,60 Z"></path>
       </svg>
     </header>
 
-    <!-- NOTIFIKASI TOAST HALUS (PENGGANTI ALERT) -->
-    <div id="toast-banner" class="toast-banner hidden" role="status"></div>
+    <!-- NOTIFIKASI TOAST HALUS -->
+    <div id="app-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-lg max-w-[90%] text-center pointer-events-none"></div>
 
-    <!-- AREA KONTEN UTAMA YANG BISA DI-SCROLL MULUS -->
-    <main class="app-main">
-      <!-- TAB 1: BERANDA & BAR CINTA -->
-      <section id="tab-home" class="tab-panel active">
-        <div class="glass-card couple-card">
-          <p class="card-hint">Ketuk ikon atau nama untuk mengubah (otomatis tersimpan offline)</p>
-          <div class="couple-row">
-            <div class="partner-box">
-              <button type="button" class="avatar-btn" id="icon-p1" data-slot="p1" title="Ubah Ikon">🐬</button>
-              <input type="text" id="name-p1" class="name-input" maxlength="16" value="Aku" aria-label="Nama Pasangan 1" />
-            </div>
+    <!-- BANNER PENGINGAT HARI PENTING -->
+    <div id="reminder-banner" class="hidden shrink-0 mx-4 mt-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 text-white text-xs font-bold shadow-lg flex items-center justify-between z-20">
+      <span id="reminder-banner-text">🔔 Pengingat Hari Penting!</span>
+      <button onclick="document.getElementById('reminder-banner').classList.add('hidden')" class="ml-2 px-2 py-0.5 bg-white/20 rounded-full">✕</button>
+    </div>
 
-            <div class="center-emblem">
-              <button type="button" class="center-icon-btn" id="icon-center" data-slot="center" title="Ubah Ikon Tengah">🌊</button>
-            </div>
+    <!-- 2. HOME SCREEN LAUNCHER & BAR CINTA -->
+    <main id="home-screen" class="flex-1 min-h-0 flex flex-col justify-between px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch pb-8">
+      <div class="glass-card rounded-3xl p-4 text-center mb-3 shrink-0">
+        <div class="flex items-center justify-center gap-2">
+          <h3 id="display-couple-names" class="font-serif-romantic text-lg font-bold">Aku & Kamu</h3>
+          <button onclick="editCoupleNames()" class="text-xs theme-bg-soft theme-text-primary px-2 py-0.5 rounded-full font-semibold">✎</button>
+        </div>
+        <div class="mt-2 inline-flex items-center gap-2 theme-bg-soft theme-text-primary px-3.5 py-1 rounded-full text-xs font-bold">
+          <span id="home-days-emoji">🌷</span><span id="home-days-counter">0 Hari Bersama</span>
+        </div>
+      </div>
 
-            <div class="partner-box">
-              <button type="button" class="avatar-btn" id="icon-p2" data-slot="p2" title="Ubah Ikon">🐚</button>
-              <input type="text" id="name-p2" class="name-input" maxlength="16" value="Kamu" aria-label="Nama Pasangan 2" />
-            </div>
+      <!-- BAR CINTA USER 1 & USER 2 -->
+      <div class="glass-card rounded-3xl p-4 mb-4 shrink-0">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold theme-text-primary">💖 Bar Cinta Keaktifan Kita</span>
+          <button onclick="switchDeviceUser()" id="device-role-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full theme-bg-soft theme-text-primary">HP ini: User 1 ⇄</button>
+        </div>
+        <div class="mb-2">
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <span id="u1-label" class="text-pink-600">User 1</span>
+            <span id="u1-pts-text" class="text-pink-600">0 Poin (50%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
+            <div id="u1-bar" class="h-full bg-gradient-to-r from-pink-400 to-rose-500 transition-all duration-500" style="width: 50%"></div>
           </div>
         </div>
-
-        <!-- BAR CINTA INTERAKTIF -->
-        <div class="glass-card love-card">
-          <div class="love-header">
-            <div>
-              <h2>Bar Cinta Kita</h2>
-              <p id="love-status-text" class="love-subtitle">Sayang Banget 💕</p>
-            </div>
-            <span id="love-percent-text" class="love-percent">85%</span>
+        <div>
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <span id="u2-label" class="text-purple-600">User 2</span>
+            <span id="u2-pts-text" class="text-purple-600">0 Poin (50%)</span>
           </div>
-
-          <div class="love-track">
-            <div id="love-bar-fill" class="love-fill" style="width: 85%;"></div>
-          </div>
-
-          <input type="range" id="love-slider" class="love-slider" min="0" max="100" value="85" aria-label="Atur Persentase Bar Cinta" />
-
-          <div class="love-actions">
-            <button type="button" id="btn-love-minus" class="btn-soft">-5%</button>
-            <button type="button" id="btn-love-plus" class="btn-soft">+5%</button>
-            <button type="button" id="btn-love-boost" class="btn-primary">Kirim Cinta 💖</button>
+          <div class="w-full h-2.5 bg-purple-100 rounded-full overflow-hidden">
+            <div id="u2-bar" class="h-full bg-gradient-to-r from-purple-400 to-indigo-500 transition-all duration-500" style="width: 50%"></div>
           </div>
         </div>
+      </div>
 
-        <!-- RINGKASAN DATA OFFLINE -->
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span id="stat-memories" class="stat-num">0</span>
-            <span class="stat-label">Kenangan</span>
-          </div>
-          <div class="stat-box">
-            <span id="stat-music" class="stat-num">0</span>
-            <span class="stat-label">Lagu Kita</span>
-          </div>
-          <div class="stat-box">
-            <span id="stat-peace" class="stat-num">0</span>
-            <span class="stat-label">Janji Baikan</span>
-          </div>
-        </div>
-      </section>
+      <div id="launcher-grid" class="grid grid-cols-4 gap-y-5 gap-x-2.5 my-auto py-2 shrink-0"></div>
 
-      <!-- TAB 2: KENANGAN FOTO & VIDEO -->
-      <section id="tab-memories" class="tab-panel">
-        <div class="section-header">
-          <div>
-            <h2>Galeri Kenangan</h2>
-            <p class="section-sub">Foto &amp; video tersimpan permanen di HP</p>
-          </div>
-          <button type="button" id="btn-open-add-memory" class="btn-primary">+ Tambah</button>
-        </div>
-
-        <div class="filter-bar">
-          <button type="button" class="filter-pill active" data-filter="all">Semua</button>
-          <button type="button" class="filter-pill" data-filter="image">Foto</button>
-          <button type="button" class="filter-pill" data-filter="video">Video</button>
-          <button type="button" class="filter-pill" data-filter="favorite">Favorit ❤️</button>
-        </div>
-
-        <div id="memories-list" class="memories-grid"></div>
-      </section>
-
-      <!-- TAB 3: MUSIK KITA -->
-      <section id="tab-music" class="tab-panel">
-        <div class="glass-card player-card">
-          <div class="player-top">
-            <div id="vinyl-disc" class="vinyl-disc">🎵</div>
-            <div class="player-info">
-              <h3 id="now-playing-title">Belum ada lagu diputar</h3>
-              <p id="now-playing-sub">Pilih lagu dari daftar di bawah</p>
-            </div>
-          </div>
-
-          <audio id="audio-player" preload="metadata"></audio>
-
-          <div class="seek-row">
-            <span id="music-current-time">0:00</span>
-            <input type="range" id="music-seek" min="0" max="100" value="0" aria-label="Durasi Lagu" />
-            <span id="music-duration">0:00</span>
-          </div>
-
-          <div class="player-controls">
-            <button type="button" id="btn-prev-track" class="ctrl-btn" title="Sebelumnya">⏮</button>
-            <button type="button" id="btn-play-pause" class="ctrl-btn play-main" title="Putar / Jeda">▶</button>
-            <button type="button" id="btn-next-track" class="ctrl-btn" title="Berikutnya">⏭</button>
-            <button type="button" id="btn-loop-track" class="ctrl-btn" title="Ulangi Lagu">🔁</button>
-          </div>
-        </div>
-
-        <!-- TAMBAH MUSIK MANUAL -->
-        <div class="glass-card">
-          <h3>Tambah Lagu dari HP (Offline)</h3>
-          <form id="form-add-music-file" class="stack-form">
-            <input type="text" id="music-file-title" placeholder="Judul lagu (opsional, otomatis dari nama file)" />
-            <input type="file" id="music-file-input" accept="audio/*" required />
-            <button type="submit" id="btn-save-music-file" class="btn-primary full-width">+ Simpan Lagu dari HP</button>
-          </form>
-
-          <hr class="divider" />
-
-          <h3>Atau Tambah dari Link Audio (.mp3)</h3>
-          <form id="form-add-music-url" class="stack-form">
-            <input type="text" id="music-url-title" placeholder="Judul lagu..." required />
-            <input type="url" id="music-url-input" placeholder="https://contoh.com/lagu.mp3" required />
-            <button type="submit" class="btn-soft full-width">+ Tambah Link Lagu</button>
-          </form>
-        </div>
-
-        <div class="section-header compact">
-          <h3>Daftar Lagu Kita</h3>
-          <span class="hint-small">Ketuk lagu untuk memutar</span>
-        </div>
-        <div id="music-list" class="music-list"></div>
-      </section>
-
-      <!-- TAB 4: REMINDER KALAU LAGI MARAHAN -->
-      <section id="tab-peace" class="tab-panel">
-        <div class="glass-card timer-card">
-          <h2>Timer Waktu Tenang 🌊</h2>
-          <p class="section-sub">Tarik napas dulu sebelum ngobrol biar nggak terbawa emosi</p>
-
-          <div id="timer-display" class="timer-display">15:00</div>
-          <p id="timer-status" class="timer-status">Siap menenangkan pikiran</p>
-
-          <div class="preset-row">
-            <button type="button" class="preset-btn" data-minutes="5">5 Mnt</button>
-            <button type="button" class="preset-btn active" data-minutes="15">15 Mnt</button>
-            <button type="button" class="preset-btn" data-minutes="30">30 Mnt</button>
-            <button type="button" class="preset-btn" data-minutes="60">1 Jam</button>
-          </div>
-
-          <div class="custom-timer-row">
-            <input type="number" id="custom-timer-minutes" min="1" max="180" placeholder="Menit kustom..." />
-            <button type="button" id="btn-set-custom-timer" class="btn-soft">Atur</button>
-          </div>
-
-          <div class="timer-controls">
-            <button type="button" id="btn-timer-start" class="btn-primary">Mulai Reminder</button>
-            <button type="button" id="btn-timer-pause" class="btn-soft">Jeda</button>
-            <button type="button" id="btn-timer-reset" class="btn-soft">Reset</button>
-          </div>
-        </div>
-
-        <!-- KARTU AJAK BAIKAN CEPAT -->
-        <div class="glass-card apology-card">
-          <h3>Sinyal Ajak Baikan 🤍</h3>
-          <p id="peace-quote-text" class="peace-quote">“Aku lebih milih kita baikan daripada aku yang menang debat. Peluk dulu yuk?”</p>
-          <div class="love-actions">
-            <button type="button" id="btn-next-peace-quote" class="btn-soft">Ganti Kalimat</button>
-            <button type="button" id="btn-copy-peace-quote" class="btn-primary">Salin Pesan</button>
-          </div>
-        </div>
-
-        <!-- DAFTAR JANJI & REMINDER SAAT MARAHAN -->
-        <div class="glass-card">
-          <h3>Aturan &amp; Reminder Kita Saat Marahan</h3>
-          <form id="form-add-reminder" class="inline-form">
-            <input type="text" id="reminder-input" placeholder="Tulis pengingat baru..." required />
-            <button type="submit" class="btn-primary">+</button>
-          </form>
-          <div id="peace-reminders-list" class="reminder-list"></div>
-        </div>
-      </section>
+      <div class="glass-card rounded-2xl py-2 px-3 text-center text-[11px] theme-text-primary font-semibold mt-3 shrink-0">
+        Ketuk ⚙️ di pojok atas untuk mengubah Tema Laut, Wallpaper & Custom Ikon 🌸
+      </div>
     </main>
 
-    <!-- NAVIGASI BAWAH (100% IKON SVG OFFLINE) -->
-    <nav class="bottom-nav" aria-label="Navigasi Utama">
-      <button type="button" class="nav-btn active" data-tab="home">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 21C7 16.8 3 13.4 3 8.8A5.3 5.3 0 0 1 8.3 3.5c2 0 3.2 1 3.7 2 .5-1 1.7-2 3.7-2A5.3 5.3 0 0 1 21 8.8c0 4.6-4 8-9 12.2z"/>
-        </svg>
-        <span>Beranda</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="memories">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="16" rx="3"/>
-          <circle cx="8.5" cy="9.5" r="1.5"/>
-          <path d="M21 15l-5-5L5 20"/>
-        </svg>
-        <span>Kenangan</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="music">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-        </svg>
-        <span>Musik</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="peace">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 7v5l3 2"/>
-        </svg>
-        <span>Baikan</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- MODAL 1: TAMBAH FOTO / VIDEO KENANGAN -->
-  <div id="modal-add-memory" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Tambah Foto / Video Kenangan</h3>
-        <button type="button" id="btn-close-add-memory" class="close-btn">✕</button>
+    <!-- 3. SUB-APLIKASI: KENANGAN (FOTO & VIDEO + REACTION + KOMENTAR) -->
+    <section id="view-memories" class="hidden flex-1 min-h-0 flex flex-col px-4 pt-4 pb-24 z-10 overflow-y-auto scroll-smooth-touch">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <div>
+          <h2 id="memories-category-title" class="font-serif-romantic text-xl font-bold theme-text-primary">Foto &amp; Video Bersama</h2>
+          <p class="text-xs opacity-70">Tersimpan offline di HP &amp; server bersama</p>
+        </div>
+        <button onclick="openAddPhotoModal()" class="px-3.5 py-2 rounded-2xl theme-bg-primary text-white text-xs font-bold shadow-md active:scale-95 transition">+ Tambah</button>
       </div>
-      <div class="modal-body">
-        <form id="form-add-memory" class="stack-form">
-          <label class="field-label">Pilih Foto atau Video dari Galeri HP</label>
-          <input type="file" id="memory-file" accept="image/*,video/*" required />
+      <div id="photos-grid" class="grid grid-cols-2 gap-3 pb-4"></div>
+      <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto glass-card rounded-t-3xl px-2 py-2 flex justify-around items-center z-30 border-t border-pink-100">
+        <button onclick="switchPhotoCategory('bersama')" data-cat="bersama" class="photo-tab-btn flex flex-col items-center py-1 px-3 rounded-2xl theme-text-primary theme-bg-soft font-bold text-[11px]"><span class="text-base">💑</span><span>Bersama</span></button>
+        <button onclick="switchPhotoCategory('liburan')" data-cat="liburan" class="photo-tab-btn flex flex-col items-center py-1 px-3 rounded-2xl opacity-70 font-semibold text-[11px]"><span class="text-base">✈️</span><span>Liburan</span></button>
+        <button onclick="switchPhotoCategory('tempat')" data-cat="tempat" class="photo-tab-btn flex flex-col items-center py-1 px-3 rounded-2xl opacity-70 font-semibold text-[11px]"><span class="text-base">📍</span><span>Tempat</span></button>
+        <button onclick="switchPhotoCategory('pribadi')" data-cat="pribadi" class="photo-tab-btn flex flex-col items-center py-1 px-3 rounded-2xl opacity-70 font-semibold text-[11px]"><span class="text-base">🌷</span><span>Pribadi</span></button>
+      </nav>
+    </section>
 
-          <label class="field-label">Judul Momen</label>
-          <input type="text" id="memory-title" placeholder="Contoh: Jalan-jalan ke Pantai" required />
+    <!-- 4. SUB-APLIKASI: KALENDER & PENGINGAT -->
+    <section id="view-calendar" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch pb-10">
+      <div class="glass-card rounded-3xl p-4 mb-4 shrink-0">
+        <div class="flex items-center justify-between mb-3">
+          <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full theme-bg-soft theme-text-primary font-bold">‹</button>
+          <h2 id="calendar-month-label" class="font-serif-romantic text-lg font-bold theme-text-primary">Bulan Tahun</h2>
+          <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full theme-bg-soft theme-text-primary font-bold">›</button>
+        </div>
+        <div class="grid grid-cols-7 text-center text-[10px] font-bold opacity-60 mb-1">
+          <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+        </div>
+        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+        <button onclick="requestNotifPermission()" class="mt-3 w-full py-2 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">🔔 Aktifkan Izin Notifikasi Pengingat</button>
+      </div>
 
-          <label class="field-label">Tanggal</label>
-          <input type="date" id="memory-date" required />
+      <form onsubmit="addCalendarEvent(event)" class="glass-card rounded-3xl p-4 mb-4 space-y-2.5 shrink-0">
+        <h3 class="text-xs font-extrabold theme-text-primary">+ Tambah Hari Penting & Pengingat</h3>
+        <input type="text" id="cal-event-title" placeholder="Contoh: Anniversary Kita / Ulang Tahun" required class="w-full px-3 py-2 rounded-xl border border-pink-200 text-xs text-gray-800 bg-white">
+        <div class="flex gap-2">
+          <input type="date" id="cal-event-date" required class="flex-1 px-3 py-2 rounded-xl border border-pink-200 text-xs text-gray-800 bg-white">
+          <select id="cal-event-icon" class="px-3 py-2 rounded-xl border border-pink-200 text-xs text-gray-800 bg-white">
+            <option value="💖">💖 Anniversary</option>
+            <option value="🎂">🎂 Ulang Tahun</option>
+            <option value="🌹">🌹 Kencan</option>
+            <option value="✈️">✈️ Liburan</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl theme-bg-primary text-white text-xs font-bold shadow">Simpan ke Kalender Bersama 📅</button>
+      </form>
+      <div id="calendar-events-list" class="space-y-2 pb-6"></div>
+    </section>
 
-          <label class="field-label">Cerita Singkat</label>
-          <textarea id="memory-caption" rows="3" placeholder="Tulis cerita di balik momen ini..."></textarea>
+    <!-- 5. SUB-APLIKASI: PENGATURAN (TEMA LAUT, WALLPAPER & CUSTOM IKON 19:6) -->
+    <section id="view-settings" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch space-y-4 pb-12">
+      <div class="glass-card rounded-3xl p-4 shrink-0">
+        <h3 class="font-serif-romantic text-lg font-bold theme-text-primary mb-2">🎨 Tema Warna & Suara</h3>
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <button onclick="setAppTheme('ocean')" class="h-10 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white text-[11px] font-bold shadow">🌊 Laut</button>
+          <button onclick="setAppTheme('sakura')" class="h-10 rounded-2xl bg-pink-500 text-white text-[11px] font-bold shadow">🌸 Sakura</button>
+          <button onclick="setAppTheme('lavender')" class="h-10 rounded-2xl bg-purple-500 text-white text-[11px] font-bold shadow">💜 Lavender</button>
+          <button onclick="setAppTheme('sage')" class="h-10 rounded-2xl bg-emerald-500 text-white text-[11px] font-bold shadow">🌿 Sage</button>
+          <button onclick="setAppTheme('peach')" class="h-10 rounded-2xl bg-orange-400 text-white text-[11px] font-bold shadow">🍑 Peach</button>
+          <button onclick="setAppTheme('midnight')" class="h-10 rounded-2xl bg-slate-800 text-white text-[11px] font-bold shadow">🌙 Malam</button>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-black/5">
+          <span class="text-xs font-bold">🔊 Efek Suara Interaksi</span>
+          <button onclick="toggleSoundFX()" id="sfx-toggle-btn" class="px-3.5 py-1.5 rounded-full theme-bg-primary text-white text-xs font-bold">Aktif (ON)</button>
+        </div>
+      </div>
 
-          <button type="submit" id="btn-save-memory" class="btn-primary full-width">Simpan Kenangan</button>
+      <div class="glass-card rounded-3xl p-4 space-y-2 shrink-0">
+        <h3 class="font-serif-romantic text-base font-bold theme-text-primary">💖 Pengaturan Bar Cinta</h3>
+        <div class="flex gap-2">
+          <input type="text" id="set-u1-name" placeholder="Nama User 1" class="flex-1 px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <input type="text" id="set-u2-name" placeholder="Nama User 2" class="flex-1 px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+        </div>
+        <button onclick="saveUserNames()" class="w-full py-2 rounded-xl theme-bg-primary text-white text-xs font-bold">Simpan Nama User 1 & 2</button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 space-y-2.5 shrink-0">
+        <h3 class="font-serif-romantic text-base font-bold theme-text-primary">🖼️ Background Aplikasi</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setPresetWallpaper('')" class="py-2 rounded-xl theme-bg-soft theme-text-primary text-[11px] font-bold">Default Tema</button>
+          <button onclick="setPresetWallpaper('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=720&q=70')" class="py-2 rounded-xl bg-sky-100 text-sky-700 text-[11px] font-bold">🌊 Pantai Laut</button>
+          <button onclick="setPresetWallpaper('https://images.unsplash.com/photo-1522383225653-ed111181a951?w=720&q=70')" class="py-2 rounded-xl bg-pink-100 text-pink-700 text-[11px] font-bold">🌸 Sakura</button>
+        </div>
+        <label class="block w-full py-2.5 text-center rounded-xl theme-bg-primary text-white text-xs font-bold cursor-pointer shadow">
+          📤 Unggah Foto Background Sendiri
+          <input type="file" accept="image/*" onchange="uploadCustomWallpaper(event)" class="hidden">
+        </label>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 space-y-2.5 shrink-0">
+        <h3 class="font-serif-romantic text-base font-bold theme-text-primary">✨ Custom Ikon Menu Utama</h3>
+        <p class="text-[11px] opacity-75">Unggah foto ukuran apa saja (misal 19:6) lalu paskan posisinya menjadi kotak ikon! Otomatis tersimpan offline di HP.</p>
+        <select id="custom-icon-target" class="w-full px-3 py-2 rounded-xl border text-xs font-bold text-gray-800 bg-white">
+          <option value="memories">Ikon: Kenangan</option>
+          <option value="calendar">Ikon: Kalender</option>
+          <option value="timer">Ikon: Waktu Kita</option>
+          <option value="letters">Ikon: Surat Cinta</option>
+          <option value="music">Ikon: Musik Kita</option>
+          <option value="dreams">Ikon: Impian</option>
+          <option value="garden">Ikon: Taman Hati</option>
+          <option value="game">Ikon: Game & Kuis</option>
+          <option value="coupons">Ikon: Kupon & Roda</option>
+          <option value="peace">Ikon: Mode Baikan</option>
+        </select>
+        <div class="flex gap-2">
+          <label class="flex-1 py-2.5 text-center rounded-xl theme-bg-primary text-white text-xs font-bold cursor-pointer shadow">
+            📷 Pilih Foto Ikon
+            <input type="file" accept="image/*" onchange="openIconCropper(event)" class="hidden">
+          </label>
+          <button onclick="resetCustomIcon()" class="px-3 py-2 rounded-xl bg-gray-200 text-gray-700 text-xs font-bold">Reset Ikon</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SUB-APLIKASI: WAKTU KITA -->
+    <section id="view-timer" class="hidden flex-1 min-h-0 flex flex-col items-center justify-center px-5 py-6 z-10 overflow-y-auto scroll-smooth-touch">
+      <div class="glass-card rounded-3xl p-6 w-full text-center">
+        <div class="text-4xl mb-2 animate-sway">⏳🌸</div>
+        <h2 class="font-serif-romantic text-2xl font-bold theme-text-primary">Perjalanan Waktu Kita</h2>
+        <div class="grid grid-cols-2 gap-3 my-6">
+          <div class="theme-bg-soft rounded-2xl p-3"><div id="t-years" class="text-2xl font-bold theme-text-primary">0</div><div class="text-xs opacity-75 font-semibold">Tahun</div></div>
+          <div class="theme-bg-soft rounded-2xl p-3"><div id="t-days" class="text-2xl font-bold theme-text-primary">0</div><div class="text-xs opacity-75 font-semibold">Hari</div></div>
+          <div class="theme-bg-soft rounded-2xl p-3"><div id="t-hours" class="text-2xl font-bold theme-text-primary">0</div><div class="text-xs opacity-75 font-semibold">Jam</div></div>
+          <div class="theme-bg-soft rounded-2xl p-3"><div id="t-seconds" class="text-2xl font-bold theme-text-primary">0</div><div class="text-xs opacity-75 font-semibold">Menit & Detik</div></div>
+        </div>
+        <div class="border-t border-black/10 pt-4">
+          <label class="block text-xs font-bold mb-1.5">Atur Tanggal Mulai Bersama:</label>
+          <input type="date" id="start-date-input" onchange="updateStartDate(this.value)" class="px-3 py-2 rounded-xl border text-sm font-semibold text-gray-800 bg-white">
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SUB-APLIKASI: SURAT CINTA -->
+    <section id="view-letters" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch pb-10">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <h2 class="font-serif-romantic text-xl font-bold theme-text-primary">Kotak Surat Cinta</h2>
+        <button onclick="toggleLetterForm()" class="px-3.5 py-2 rounded-2xl theme-bg-primary text-white text-xs font-bold shadow">+ Tulis Surat</button>
+      </div>
+      <form id="letter-form" onsubmit="addLetter(event)" class="hidden glass-card rounded-2xl p-4 mb-4 space-y-2.5 shrink-0">
+        <input type="text" id="letter-sender" placeholder="Dari siapa?" required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+        <input type="text" id="letter-title" placeholder="Judul surat..." required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+        <textarea id="letter-body" rows="3" placeholder="Tulis pesan manis..." required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white"></textarea>
+        <button type="submit" class="w-full py-2 rounded-xl theme-bg-primary text-white text-xs font-bold">Kirim & Simpan Surat 💌</button>
+      </form>
+      <div id="letters-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 8. SUB-APLIKASI: MUSIK KITA (MENDUKUNG FILE MP3 HP + LINK URL + HAPUS LAGU) -->
+    <section id="view-music" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch pb-10">
+      <div class="glass-card rounded-3xl p-5 text-center mb-4 shrink-0">
+        <div id="vinyl-disc" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-sky-500 via-pink-400 to-amber-300 flex items-center justify-center shadow-lg animate-spin-slow paused-spin">
+          <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-sm">🎵</div>
+        </div>
+        <h3 id="current-song-title" class="font-serif-romantic font-bold text-lg mt-3 truncate">Kotak Musik Sakura</h3>
+        <p id="current-song-type" class="text-xs theme-text-primary font-semibold">Instrumen Bawaan</p>
+        <div class="flex justify-center gap-2 mt-4 flex-wrap">
+          <button onclick="playPrevSong()" class="px-3.5 py-2 rounded-full theme-bg-soft theme-text-primary text-xs font-bold">⏮</button>
+          <button onclick="toggleMusic()" id="music-play-btn" class="px-5 py-2 rounded-full theme-bg-primary text-white text-xs font-bold shadow">▶ Putar Musik</button>
+          <button onclick="playNextSong()" class="px-3.5 py-2 rounded-full theme-bg-soft theme-text-primary text-xs font-bold">⏭</button>
+          <button onclick="toggleSongForm()" class="px-4 py-2 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">+ Tambah Lagu</button>
+        </div>
+      </div>
+
+      <div id="song-form" class="hidden glass-card rounded-2xl p-4 mb-4 space-y-3 shrink-0">
+        <form onsubmit="addLocalSongFile(event)" class="space-y-2">
+          <p class="text-xs font-extrabold theme-text-primary">📱 Tambah Lagu dari Memori HP (Offline):</p>
+          <input type="text" id="song-file-title" placeholder="Judul lagu (opsional, otomatis dari nama file)" class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <input type="file" id="song-file-input" accept="audio/*" required class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-pink-100 file:text-pink-600 file:font-bold">
+          <button type="submit" id="btn-save-local-song" class="w-full py-2 rounded-xl theme-bg-primary text-white text-xs font-bold">Simpan Lagu HP (Offline) 🎵</button>
+        </form>
+        <hr class="border-black/10">
+        <form onsubmit="addCustomSong(event)" class="space-y-2">
+          <p class="text-xs font-extrabold text-amber-700">🌐 Atau Tambah dari Link Audio (.mp3):</p>
+          <input type="text" id="song-title-input" placeholder="Judul Lagu..." required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <input type="url" id="song-url-input" placeholder="https://contoh.com/lagu-kita.mp3" required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <button type="submit" class="w-full py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">Simpan Link Lagu 🎶</button>
         </form>
       </div>
-    </div>
-  </div>
 
-  <!-- MODAL 2: DETAIL KENANGAN, REACTION & KOMENTAR (BISA DI-SCROLL) -->
-  <div id="modal-detail-memory" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="detail-title">Detail Kenangan</h3>
-        <button type="button" id="btn-close-detail-memory" class="close-btn">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="detail-media-container" class="detail-media"></div>
-        <p id="detail-date" class="detail-date"></p>
-        <p id="detail-caption" class="detail-caption"></p>
+      <div id="playlist-container" class="space-y-2"></div>
+    </section>
 
-        <div class="reaction-section">
-          <span class="field-label">Beri Reaction:</span>
-          <div id="detail-reactions" class="reaction-bar"></div>
+    <!-- 9. SUB-APLIKASI: IMPIAN KITA -->
+    <section id="view-dreams" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch pb-10">
+      <div class="glass-card rounded-3xl p-4 mb-4 shrink-0">
+        <div class="flex justify-between items-center mb-1.5">
+          <h2 class="font-serif-romantic text-lg font-bold theme-text-primary">Daftar Impian Berdua 🌻</h2>
+          <span id="dreams-progress-text" class="text-xs font-bold theme-text-primary">0%</span>
         </div>
-
-        <hr class="divider" />
-
-        <div class="comments-section">
-          <h4>Komentar Kenangan</h4>
-          <div id="detail-comments-list" class="comments-list"></div>
-
-          <form id="form-add-comment" class="comment-form">
-            <select id="comment-author" aria-label="Pengirim Komentar">
-              <option value="p1">Aku</option>
-              <option value="p2">Kamu</option>
-            </select>
-            <input type="text" id="comment-input" placeholder="Tulis komentar manis..." required />
-            <button type="submit" class="btn-primary">Kirim</button>
-          </form>
+        <div class="w-full h-2.5 bg-amber-100 rounded-full overflow-hidden">
+          <div id="dreams-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-pink-500 transition-all duration-500" style="width: 0%"></div>
         </div>
       </div>
+      <form onsubmit="addDream(event)" class="flex gap-2 mb-4 shrink-0">
+        <input type="text" id="dream-input" placeholder="Tulis impian baru kita..." required class="flex-1 px-3.5 py-2.5 rounded-2xl glass-card text-xs outline-none">
+        <button type="submit" class="px-4 py-2.5 rounded-2xl theme-bg-primary text-white text-xs font-bold shadow">Tambah</button>
+      </form>
+      <div id="dreams-list" class="space-y-2"></div>
+    </section>
+
+    <!-- 10. SUB-APLIKASI: TAMAN HATI -->
+    <section id="view-garden" class="hidden flex-1 min-h-0 flex flex-col items-center justify-center px-5 py-6 z-10 text-center overflow-y-auto scroll-smooth-touch">
+      <div class="glass-card rounded-3xl p-6 w-full">
+        <h2 class="font-serif-romantic text-xl font-bold theme-text-primary">Taman Cinta Bersama</h2>
+        <div id="garden-flower-display" class="text-7xl my-6 animate-sway">🌱</div>
+        <p class="text-sm font-bold">Level Kasih Sayang: <span id="garden-level">1</span></p>
+        <p id="garden-quote" class="text-xs italic opacity-80 mt-2 px-3">"Cinta tumbuh indah saat dirawat bersama setiap hari."</p>
+        <button onclick="waterGarden()" class="mt-5 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white text-xs font-bold shadow-lg active:scale-95 transition">💧 Siram Bunga (+5 Poin Cinta)</button>
+      </div>
+    </section>
+
+    <!-- 11. SUB-APLIKASI: GAME & KUIS BENAR/SALAH -->
+    <section id="view-game" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch pb-10">
+      <div class="flex gap-2 mb-3 shrink-0">
+        <button onclick="switchGameTab('catch')" id="tab-catch" class="flex-1 py-2 rounded-xl theme-bg-primary text-white text-xs font-bold">🌸 Tangkap Kelopak</button>
+        <button onclick="switchGameTab('quiz')" id="tab-quiz" class="flex-1 py-2 rounded-xl glass-card theme-text-primary text-xs font-bold">❓ Kuis Benar/Salah</button>
+      </div>
+      <div id="panel-catch" class="glass-card rounded-3xl p-4 text-center shrink-0">
+        <div class="flex justify-between text-xs font-bold theme-text-primary mb-2">
+          <span>Skor: <span id="game-score">0</span></span><span>Geser keranjang menangkap 🌸</span>
+        </div>
+        <canvas id="petal-canvas" width="300" height="320" class="w-full rounded-2xl bg-gradient-to-b from-sky-50 to-pink-50 border border-pink-100 touch-none"></canvas>
+        <button onclick="startPetalGame()" class="mt-3 px-5 py-2 rounded-xl theme-bg-primary text-white text-xs font-bold">Mulai / Ulangi Game</button>
+      </div>
+      <div id="panel-quiz" class="hidden space-y-3">
+        <div id="quiz-card" class="glass-card rounded-3xl p-5 text-center">
+          <span id="quiz-counter-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full theme-bg-soft theme-text-primary">Soal 1</span>
+          <p id="quiz-question-text" class="font-bold text-sm mt-3 mb-4">Memuat pertanyaan...</p>
+          <div id="quiz-options" class="space-y-2"></div>
+          <div id="quiz-feedback" class="hidden mt-3 py-2 px-3 rounded-xl text-xs font-bold"></div>
+        </div>
+        <form onsubmit="addQuizQuestion(event)" class="glass-card rounded-2xl p-4 space-y-2">
+          <p class="text-xs font-bold theme-text-primary">+ Buat Soal Kuis & Tentukan Jawaban Benar:</p>
+          <input type="text" id="new-q-text" placeholder="Tulis pertanyaan..." required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <input type="text" id="new-q-opt1" placeholder="Pilihan A..." required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <input type="text" id="new-q-opt2" placeholder="Pilihan B..." required class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <input type="text" id="new-q-opt3" placeholder="Pilihan C (opsional)..." class="w-full px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <select id="new-q-correct" class="w-full px-3 py-2 rounded-xl border text-xs font-bold text-emerald-700 bg-emerald-50">
+            <option value="0">✅ Jawaban Benar: Pilihan A</option>
+            <option value="1">✅ Jawaban Benar: Pilihan B</option>
+            <option value="2">✅ Jawaban Benar: Pilihan C</option>
+          </select>
+          <button type="submit" class="w-full py-2.5 rounded-xl theme-bg-primary text-white text-xs font-bold">Simpan Soal Kuis</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 12. SUB-APLIKASI: KUPON & RODA KENCAN -->
+    <section id="view-coupons" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch pb-10">
+      <div class="glass-card rounded-3xl p-4 text-center mb-4 shrink-0">
+        <h3 class="font-serif-romantic font-bold text-lg theme-text-primary">🎡 Roda Ide Kencan</h3>
+        <div id="wheel-result" class="my-3 py-3 px-4 rounded-2xl theme-bg-soft theme-text-primary font-bold text-sm">Klik tombol di bawah untuk memutar!</div>
+        <button onclick="spinDateWheel()" class="px-5 py-2 rounded-full theme-bg-primary text-white text-xs font-bold shadow">Putar Roda Ide Kencan ✨</button>
+      </div>
+      <div class="flex items-center justify-between mb-2 shrink-0">
+        <h3 class="font-serif-romantic font-bold text-base theme-text-primary">🎟️ Kupon Cinta Kita</h3>
+        <button onclick="addNewCoupon()" class="text-xs theme-bg-soft theme-text-primary px-3 py-1 rounded-full font-bold">+ Buat Kupon</button>
+      </div>
+      <div id="coupons-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- 13. SUB-APLIKASI BARU: REMINDER KALAU LAGI MARAHAN (MODE BAIKAN) -->
+    <section id="view-peace" class="hidden flex-1 min-h-0 flex flex-col px-4 py-4 z-10 overflow-y-auto scroll-smooth-touch space-y-4 pb-12">
+      <div class="glass-card rounded-3xl p-5 text-center shrink-0">
+        <h2 class="font-serif-romantic text-xl font-bold theme-text-primary">🕊️ Timer Waktu Tenang</h2>
+        <p class="text-[11px] opacity-75 mt-1">Tarik napas sebentar sebelum ngobrol biar nggak terbawa emosi</p>
+        <div id="peace-timer-display" class="text-4xl font-extrabold theme-text-primary my-3 tracking-wider">15:00</div>
+        <p id="peace-timer-status" class="text-xs font-semibold opacity-75 mb-3">Siap menenangkan pikiran 🌊</p>
+
+        <div class="grid grid-cols-4 gap-1.5 mb-2.5">
+          <button onclick="setPeaceTimer(5)" class="py-1.5 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">5 Mnt</button>
+          <button onclick="setPeaceTimer(15)" class="py-1.5 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">15 Mnt</button>
+          <button onclick="setPeaceTimer(30)" class="py-1.5 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">30 Mnt</button>
+          <button onclick="setPeaceTimer(60)" class="py-1.5 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">1 Jam</button>
+        </div>
+
+        <div class="flex gap-2 mb-3">
+          <input type="number" id="peace-custom-min" min="1" max="180" placeholder="Menit kustom..." class="flex-1 px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <button onclick="setCustomPeaceTimer()" class="px-3.5 py-2 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">Atur</button>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="startPeaceTimer()" class="flex-1 py-2.5 rounded-xl theme-bg-primary text-white text-xs font-bold shadow">Mulai Reminder</button>
+          <button onclick="pausePeaceTimer()" class="px-3.5 py-2.5 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">Jeda</button>
+          <button onclick="resetPeaceTimer()" class="px-3.5 py-2.5 rounded-xl bg-gray-200 text-gray-700 text-xs font-bold">Reset</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 space-y-2.5 shrink-0">
+        <h3 class="font-serif-romantic text-base font-bold theme-text-primary">🤍 Sinyal Ajak Baikan Cepat</h3>
+        <p id="peace-quote-box" class="text-xs italic leading-relaxed p-3 rounded-2xl theme-bg-soft">“Aku lebih milih kita baikan daripada aku yang menang debat. Peluk dulu yuk?”</p>
+        <div class="flex gap-2">
+          <button onclick="nextPeaceQuote()" class="flex-1 py-2 rounded-xl theme-bg-soft theme-text-primary text-xs font-bold">Ganti Kalimat</button>
+          <button onclick="copyPeaceQuote()" class="flex-1 py-2 rounded-xl theme-bg-primary text-white text-xs font-bold">Salin &amp; +5 Cinta 💖</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 space-y-2.5 shrink-0">
+        <h3 class="font-serif-romantic text-base font-bold theme-text-primary">📌 Janji &amp; Reminder Saat Marahan</h3>
+        <form onsubmit="addPeaceReminder(event)" class="flex gap-2">
+          <input type="text" id="peace-reminder-input" placeholder="Tulis aturan baikan baru..." required class="flex-1 px-3 py-2 rounded-xl border text-xs text-gray-800 bg-white">
+          <button type="submit" class="px-4 py-2 rounded-xl theme-bg-primary text-white text-xs font-bold">+</button>
+        </form>
+        <div id="peace-reminders-list" class="space-y-2 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- MODAL CROPPER IKON (19:6 -> KOTAK 1:1) -->
+    <div id="icon-cropper-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl p-5 w-full max-w-sm max-h-[88vh] overflow-y-auto space-y-3 shadow-2xl text-gray-800">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-romantic font-bold text-base text-pink-600">Paskan Foto Jadi Ikon (1:1)</h3>
+          <button onclick="closeIconCropper()" class="text-gray-400 font-bold">✕</button>
+        </div>
+        <div class="flex justify-center my-2">
+          <div class="p-1.5 rounded-3xl border-2 border-dashed border-pink-400 bg-pink-50">
+            <canvas id="icon-crop-canvas" width="180" height="180" class="rounded-2xl shadow-md block"></canvas>
+          </div>
+        </div>
+        <div class="space-y-2 text-xs font-bold text-gray-600">
+          <div><div class="flex justify-between"><span>Geser Kiri ↔ Kanan</span><span id="crop-x-val">50%</span></div><input type="range" id="crop-x-slider" min="0" max="100" value="50" oninput="updateCropPreview()" class="w-full accent-pink-500"></div>
+          <div><div class="flex justify-between"><span>Geser Atas ↕ Bawah</span><span id="crop-y-val">50%</span></div><input type="range" id="crop-y-slider" min="0" max="100" value="50" oninput="updateCropPreview()" class="w-full accent-pink-500"></div>
+          <div><div class="flex justify-between"><span>Zoom Perbesar</span><span id="crop-zoom-val">1.0x</span></div><input type="range" id="crop-zoom-slider" min="100" max="300" value="100" oninput="updateCropPreview()" class="w-full accent-pink-500"></div>
+        </div>
+        <button onclick="saveCroppedIcon()" class="w-full py-2.5 rounded-xl bg-pink-500 text-white text-xs font-bold shadow">Simpan & Pasang Jadi Ikon ✨</button>
+      </div>
     </div>
+
+    <!-- MODAL TAMBAH FOTO / VIDEO KENANGAN -->
+    <div id="add-photo-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <form onsubmit="submitNewPhoto(event)" class="bg-white rounded-3xl p-5 w-full max-w-sm max-h-[88vh] overflow-y-auto space-y-3 shadow-2xl text-gray-800">
+        <div class="flex justify-between items-center"><h3 class="font-serif-romantic font-bold text-lg text-pink-600">Tambah Kenangan Baru</h3><button type="button" onclick="closeAddPhotoModal()" class="text-gray-400 font-bold">✕</button></div>
+        <label class="block text-[11px] font-bold text-gray-500">Pilih Foto atau Video dari Galeri HP:</label>
+        <input type="file" id="photo-file-input" accept="image/*,video/*" required class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-pink-100 file:text-pink-600 file:font-bold">
+        <input type="text" id="photo-title-input" placeholder="Cerita singkat momen ini..." required class="w-full px-3 py-2 rounded-xl border border-pink-200 text-xs">
+        <select id="photo-cat-input" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-xs font-semibold text-gray-700">
+          <option value="bersama">Kategori: Bersama</option>
+          <option value="liburan">Kategori: Liburan</option>
+          <option value="tempat">Kategori: Tempat</option>
+          <option value="pribadi">Kategori: Pribadi</option>
+        </select>
+        <input type="date" id="photo-date-input" required class="w-full px-3 py-2 rounded-xl border border-pink-200 text-xs">
+        <button type="submit" id="btn-save-photo" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold shadow">Simpan Kenangan 🌸</button>
+      </form>
+    </div>
+
+    <!-- MODAL DETAIL KENANGAN, REACTION & KOMENTAR (BISA DI-SCROLL) -->
+    <div id="photo-detail-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" onclick="closePhotoDetail()">
+      <div class="bg-white rounded-3xl max-w-sm w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl text-gray-800" onclick="event.stopPropagation()">
+        <div class="flex justify-between items-center px-4 py-3 border-b border-gray-100 shrink-0">
+          <h4 id="detail-title" class="font-serif-romantic font-bold text-base truncate pr-2">Detail Kenangan</h4>
+          <button onclick="closePhotoDetail()" class="w-7 h-7 rounded-full bg-gray-100 text-gray-500 text-xs font-bold shrink-0">✕</button>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-y-auto scroll-smooth-touch p-4 space-y-3">
+          <div id="detail-media-box">
+            <img id="detail-img" src="" alt="Kenangan" class="w-full max-h-72 object-contain rounded-xl bg-slate-900">
+          </div>
+
+          <div class="flex justify-between items-center">
+            <span id="detail-date" class="text-xs text-pink-500 font-semibold"></span>
+            <button id="detail-delete-btn" class="text-xs text-rose-500 font-bold px-2.5 py-1 rounded-lg bg-rose-50">Hapus</button>
+          </div>
+
+          <!-- BAR REACTION EMOJI -->
+          <div>
+            <p class="text-[11px] font-bold text-gray-500 mb-1.5">Beri Reaction:</p>
+            <div id="detail-reaction-bar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <hr class="border-gray-100">
+
+          <!-- BAGIAN KOMENTAR KENANGAN -->
+          <div>
+            <h5 class="text-xs font-extrabold text-gray-700 mb-2">💬 Komentar Kenangan</h5>
+            <div id="detail-comments-list" class="space-y-2 mb-3"></div>
+            <form onsubmit="submitMemoryComment(event)" class="flex gap-1.5">
+              <select id="comment-sender-select" class="px-2 py-2 rounded-xl border border-pink-200 text-xs font-bold bg-pink-50 text-pink-700 shrink-0">
+                <option value="u1">User 1</option>
+                <option value="u2">User 2</option>
+              </select>
+              <input type="text" id="memory-comment-input" placeholder="Tulis komentar manis..." required class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-pink-200 text-xs">
+              <button type="submit" class="px-3 py-2 rounded-xl bg-pink-500 text-white text-xs font-bold shrink-0">Kirim</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- MODAL 3: PILIH IKON PASANGAN -->
-  <div id="modal-icon-picker" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card small-modal">
-      <div class="modal-header">
-        <h3 id="icon-picker-target-label">Pilih Ikon</h3>
-        <button type="button" id="btn-close-icon-picker" class="close-btn">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="icon-grid" class="icon-grid"></div>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
+  <!-- Menghubungkan ke File Logika JavaScript Terpisah -->
+  <script type="module" src="app.js"></script>
 </body>
 </html>
