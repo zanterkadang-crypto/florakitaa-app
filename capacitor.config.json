@@ -1,0 +1,8 @@
+{
+  "appId": "com.florakita.kenangan",
+  "appName": "FloraKita",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
